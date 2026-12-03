@@ -1,0 +1,4 @@
+int x = 10;
+float y = 3.14.15;   // Error léxico: número flotante mal formado (dos puntos)
+string mensaje = "Hola Mundo;  // Error léxico: cadena no cerrada (falta comilla ")
+z = 5 $ 2;           // Error léxico: carácter no reconocido '$'

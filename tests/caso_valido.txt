@@ -1,0 +1,9 @@
+int limite = 100;
+float pi = 3.14;
+if (limite > 10) {
+    return pi;
+}
+// Esto es un comentario de línea
+/*
+Comentario multilinea
+*/
