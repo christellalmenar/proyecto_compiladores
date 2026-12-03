@@ -1,0 +1,4 @@
+int x = 10;
+float y = 3.14.15;     // Error: número flotante mal formado
+string mensaje = "Hola mundo;  // Error: cadena no cerrada
+z = 5 $ 2;             // Error: carácter no reconocido '$'

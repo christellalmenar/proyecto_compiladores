@@ -12,7 +12,9 @@ class Lexer:
             "while": "PR_WHILE",
             "return": "PR_RETURN",
             "int": "PR_INT",
-            "float": "PR_FLOAT"
+            "float": "PR_FLOAT",
+            "string": "PR_STRING",
+            "void": "PR_VOID"
         }
 
         self.operadores = {
@@ -68,13 +70,13 @@ class Lexer:
 
             if char == '/':
                 nxt = self.peek()
-                if nxt == '/':
+                if nxt == '/':  # Comentario línea
                     self.advance()
                     self.advance()
                     while self.current_char() not in [None, '\n']:
                         self.advance()
                     continue
-                elif nxt == '*':
+                elif nxt == '*':  # Comentario multilínea
                     self.advance()
                     self.advance()
                     while True:
@@ -113,7 +115,7 @@ class Lexer:
                 continue
 
             if char in self.operadores:
-                # Para evitar malformaciones númericas tipo '3.14.15'
+                # Evitar malformaciones numéricas tipo '3.14.15'
                 if char == '.' and self.peek() and self.peek().isdigit():
                     yield self.error(f"Punto '.' fuera de contexto", (self.linea, self.columna))
                     self.advance()
@@ -143,6 +145,7 @@ class Lexer:
         while self.current_char() and (self.current_char().isalnum() or self.current_char() == '_'):
             lexema += self.current_char()
             self.advance()
+
         tipo = self.reservadas.get(lexema, "ID")
         return self.formato_token(tipo, lexema, (start_line, start_col))
 
@@ -160,7 +163,6 @@ class Lexer:
                 lexema += char
                 self.advance()
             elif char == '.' and not tiene_punto and self.peek() and self.peek().isdigit():
-                # sólo permitir un punto decimal válido
                 tiene_punto = True
                 lexema += char
                 self.advance()
@@ -188,7 +190,12 @@ class Lexer:
 
     def formato_token(self, tipo, lexema, pos):
         linea, columna = pos
-        return f"[TOKEN] Tipo: {tipo:<13} | Lexema: '{lexema}'      | Posición: [Línea {linea}, Col {columna}]"
+        return {
+            'type': tipo,
+            'lexeme': lexema,
+            'line': linea,
+            'column': columna
+        }
 
     def error(self, mensaje, pos=None):
         if pos is None:
