@@ -72,7 +72,7 @@ Documentación completa con la convención de llamadas y memoria.
 Contacto
 Para dudas o comentarios, contacta a los integrantes listados arriba.
 
-Este proyecto fue realizado como parte de la materia de Compiladores en la Universidad XYZ.
+Este proyecto fue realizado como parte de la materia de Compiladores en la Universidad de Sonsonate.
 
 
 
