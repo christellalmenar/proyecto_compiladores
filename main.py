@@ -1,6 +1,7 @@
 import sys
 from lexer import Lexer
 from sintactico import Parser
+from semantico import SemanticAnalyzer
 
 def main():
     if len(sys.argv) != 2:
@@ -30,14 +31,15 @@ def main():
             errores_lex = True
 
     if errores_lex:
-        print("Errores léxicos detectados. No se realizará análisis sintáctico.")
+        print("Errores léxicos detectados. No se realizará análisis sintáctico y semántico.")
         sys.exit(1)
 
     parser = Parser(tokens)
     ast = parser.parse()
 
-    if parser.errors:
+    if hasattr(parser, 'errors') and parser.errors:
         print(f"Errores sintácticos: {len(parser.errors)}")
+        sys.exit(1)
     else:
         print("Análisis sintáctico completado sin errores.")
         print("AST:")
@@ -45,6 +47,20 @@ def main():
             ast.imprimir()
         else:
             print("No se pudo construir el AST.")
+
+    # Análisis semántico
+    analyzer = SemanticAnalyzer()
+    analyzer.analyze(ast)
+
+    print("=== ANÁLISIS SEMÁNTICO ===")
+    if analyzer.errors:
+        analyzer.print_errors()
+        print(f"\nErrores semánticos: {len(analyzer.errors)}")
+        print(f"Resultado: {len(analyzer.errors)} error(es) encontrados")
+    else:
+        print("Análisis semántico completado sin errores.")
+
+    analyzer.print_symbol_table()
 
 if __name__ == "__main__":
     main()

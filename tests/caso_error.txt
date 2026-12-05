@@ -1,4 +1,25 @@
-int x = 10;
-float y = 3.14.15;   // Error léxico: número flotante mal formado (dos puntos)
-string mensaje = "Hola Mundo;  // Error léxico: cadena no cerrada (falta comilla ")
-z = 5 $ 2;           // Error léxico: carácter no reconocido '$'
+int contador = 0;
+float precio = 9.99;
+string nombre = "Ana";
+
+int duplicar(int n) {
+    return n * 2;
+}
+
+void saludar() {
+    return 1;  // ERROR: función void retorna valor
+}
+
+int main() {
+    int contador = 5;
+    float total;
+    int contador = 10;  // ERROR: redeclaración misma ámbito
+    total = precio * cantidad;  // ERROR: cantidad no declarada
+    contador = nombre;  // ERROR: asignación 'string' a 'int'
+    nombre = nombre - "x";  // ERROR: '-' no válido para strings
+    duplicar(1, 2);  // ERROR: duplicar espera 1 argumento pero recibe 2
+    total = saludar() + 1;  // ERROR: función void usada en expresión
+    if (nombre) { contador = 1; }  // ERROR: condición no numérica
+    edad(3);  // ERROR: función no declarada
+    return;  // ERROR: función main int debe retornar valor
+}

@@ -1,9 +1,26 @@
-int limite = 100;
-float pi = 3.14;
-if (limite > 10) {
-    return pi;
+float tasa = 0.15;
+
+float calcularImpuesto(float monto) {
+    return monto * tasa;
 }
-// Esto es un comentario de línea
-/*
-Comentario multilinea
-*/
+
+int factorial(int n) {
+    if (n <= 1) {
+        return 1;
+    }
+    return n * factorial(n - 1);
+}
+
+int main() {
+    int cantidad = 3;
+    float precio = 25;              // int -> float promoción permitida
+    float total = precio * cantidad;
+    string mensaje = "Total: " + " con impuesto";
+    if (total > 50) {
+        float descuento = total * 0.1;
+        total = total - descuento;
+    }
+    total = total + calcularImpuesto(total);
+    imprimir(mensaje, total);
+    return 0;
+}
